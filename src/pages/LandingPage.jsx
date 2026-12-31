@@ -10,15 +10,15 @@ const LandingPage = () => {
     <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 pb-10">
       {/* Hero Section */}
       <section className="hero mt-2 rounded-box border border-base-300 bg-base-200 shadow-xl shadow-black/20 transition-all">
-        <div className="hero-content flex-col gap-8 lg:flex-row">
+        <div className="hero-content w-full min-w-0 flex-col gap-8 lg:flex-row">
           <img
             src={heroImage}
             className="w-40 rounded-box border border-base-300 bg-base-100 p-2 md:w-56"
             alt="Hero Banner"
           />
-          <div className="text-center">
+          <div className="min-w-0 text-center">
             <motion.h1
-              className="font-urbanist text-3xl font-black uppercase md:text-5xl"
+              className="font-urbanist text-[clamp(1rem,6.5vw,1.875rem)] font-black uppercase md:text-5xl"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
@@ -26,7 +26,7 @@ const LandingPage = () => {
               my.inscribed.audio
             </motion.h1>
             <p className="mt-3 text-lg font-semibold text-base-content/70 md:text-xl">
-              Same BitcoinAudio world, a dedicated Ordinals gallery scene.
+              Explore featured Ordinals or connect your wallet to see your inscriptions.
             </p>
           </div>
           <img
@@ -38,11 +38,11 @@ const LandingPage = () => {
       </section>
 
       {/* Gallery Preview Section */}
-      <section className="rounded-box border border-base-300 bg-base-200 px-6 py-14 shadow-xl shadow-black/20 transition-all">
+      <section className="rounded-box border border-base-300 bg-base-200 px-4 py-8 sm:px-6 sm:py-14 shadow-xl shadow-black/20 transition-all">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-black">Featured Projects</h2>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="card rounded-box border border-base-300 bg-base-100 p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/50">
               <a className="tooltip" data-tip="Collect" href="https://www.satflow.com/ordinals/inscribedaudio" target="_blank" rel="noreferrer">
                 <img src={headphones} alt="headphones" className="rounded-box" />
@@ -121,6 +121,7 @@ const LandingPage = () => {
           </div>
         </div>
       </section>
+      <a href="https://bitcoinaudio.ai/" className="audio-hub-link">Explore Bitcoin Audio <span aria-hidden="true">↗</span></a>
     </div>
   );
 };
