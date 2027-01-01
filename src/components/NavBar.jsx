@@ -100,8 +100,8 @@ const NavBar = () => {
   return (
     <div className={`sticky top-0 z-50 flex flex-col items-center gap-2 py-3 transition-transform duration-300 ${showNav ? 'translate-y-0' : '-translate-y-full'}`}>
       <div className="navbar w-full max-w-7xl rounded-box bg-base-200/95 px-3 py-2 backdrop-blur">
-        <div className="navbar-start">
-        <a href="https://inscribed.audio" className="btn btn-ghost font-urbanist text-lg font-semibold gap-4 lg:hidden">
+        <div className="navbar-start w-auto flex-1 lg:w-1/2">
+        <a href="https://inscribed.audio" className="btn btn-ghost font-urbanist text-lg font-semibold gap-1 px-1 lg:hidden">
            <img src={iaLogo} alt="inscribed audio" className="w-10 h-10" />
           </a>
           <div className="dropdown">
@@ -156,7 +156,7 @@ const NavBar = () => {
           ))}
         </div>
 
-        <div className="navbar-end items-center gap-2">
+        <div className="navbar-end w-auto items-center gap-1 sm:gap-2 lg:w-1/2">
           <div className="flex min-h-[2.0rem] flex-col justify-center gap-1">
           {isMobile ? <ConnectMobile /> : <ConnectWallet />}
           {isWalletConnected && !hasContent ? (
@@ -165,7 +165,7 @@ const NavBar = () => {
           </div>
 
           <button
-            className="btn btn-sm btn-outline"
+            className="btn btn-sm btn-outline px-2"
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
             title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
@@ -177,7 +177,7 @@ const NavBar = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
               )}
             </svg>
-            <span className="text-xs font-medium uppercase tracking-wide">{theme === "light" ? "Dark" : "Light"}</span>
+            <span className="hidden text-xs font-medium uppercase tracking-wide sm:inline">{theme === "light" ? "Dark" : "Light"}</span>
           </button>
         </div>
       </div>
